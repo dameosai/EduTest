@@ -1486,8 +1486,8 @@ class SupabaseDatabase(BaseDatabase):
                 from api.exam_generator import CLASSES, SUBJECTS, CHAPTERS_MAP
                 return {"classes": CLASSES, "subjects": SUBJECTS, "chapters_map": CHAPTERS_MAP}
 
-            classes_set = []
-            subjects_set = []
+            classes_set: List[str] = []
+            subjects_set: List[str] = []
             chapters_map: Dict[str, List[str]] = {}
 
             for r in rows:
@@ -1544,7 +1544,7 @@ class SupabaseDatabase(BaseDatabase):
 
             # 5. Monthly tests generated overview for bar graph from real exams
             now = datetime.datetime.now()
-            monthly_trend = []
+            monthly_trend: list[Dict[str, Any]] = []
             for i in range(5, -1, -1):
                 # Target month
                 m_num = (now.month - i - 1) % 12 + 1

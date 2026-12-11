@@ -20,6 +20,12 @@ You can start editing the page by modifying `app/page.js`. The page auto-updates
 
 This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
 
+## Database
+
+The backend uses Supabase as its only database provider and connects directly to the project's database. Configure `SUPABASE_URL` and `SUPABASE_DB_URL` in the backend environment. `SUPABASE_DB_URL` is the database connection string from the Supabase project settings.
+
+The backend creates and upgrades its application tables when it connects. The corresponding Supabase SQL schema is in [`api/database.sql`](./api/database.sql).
+
 ## Learn More
 
 To learn more about Next.js, take a look at the following resources:
